@@ -1,11 +1,14 @@
-[gd_scene load_steps=15 format=4 uid="uid://bb37163in6fu1"]
+[gd_scene load_steps=18 format=4 uid="uid://bb37163in6fu1"]
 
+[ext_resource type="Script" uid="uid://b7fwu3u1ttg88" path="res://scripts/game_manager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://pu0e2cxp5yu5" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="FontFile" uid="uid://uaob0vn7npe2" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_0tnpc"]
 [ext_resource type="Texture2D" uid="uid://b1b7aj5ew5b6g" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://j03b3vuhwpfm" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://jnilaictqfr8" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bvt3b41xf3beo" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://64tcpmb4hfdt" path="res://scenes/slime.tscn" id="6_p57ef"]
+[ext_resource type="FontFile" uid="uid://cq5tk2jjo7hmj" path="res://assets/fonts/PixelOperator8.ttf" id="8_0tnpc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("2_yqjtg")
@@ -340,6 +343,22 @@ _data = {
 
 [node name="game" type="Node2D"]
 
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_gee14")
+
+[node name="ScoreLabel" type="Label" parent="GameManager"]
+offset_left = 241.0
+offset_top = -116.0
+offset_right = 324.0
+offset_bottom = -86.0
+theme_override_colors/font_color = Color(0.011764706, 0.14901961, 0.34901962, 1)
+theme_override_fonts/font = ExtResource("2_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "You collected x coins!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="TileMapLayer(Mid)" type="TileMapLayer" parent="."]
 z_index = 1
 tile_map_data = PackedByteArray("AAD//wMAAAAAAAAAAAAAAAMAAAAAAAEAAAABAAIAAAAAAAEAAAACAAIAAAABAAEAAAADAAIAAAAAAAAAAAAHAAIAAAACAAAAAAAIAAIAAAACAAAAAAAJAAIAAAACAAAAAAAMAAIAAAACAAAAAAANAAIAAAACAAAAAAAIAPn/AAAGAAAAAAAJAPn/AAAGAAAAAAAKAPn/AAAGAAAAAAALAPr/AAAGAAAAAAAMAPr/AAAGAAAAAAANAPv/AAAGAAAAAAAOAPz/AAAGAAAAAAASAPz/AAAEAAAAAAATAPz/AAAEAAAAAAAUAPz/AAAEAAAAAAAVAP7/AAACAAAAAAAWAP//AAACAAAAAAAXAP//AAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAACAAAAAAAUAAIAAAAAAAAAAAAVAAIAAAAAAAAAAAAWAAIAAAAAAAAAAAAaAAIAAAAAAAAAAAAbAAEAAAAAAAAAAAD//wQAAAAAAAEAAAAAAAQAAAAAAAEAAAABAAQAAAAAAAEAAAABAAMAAAAAAAEAAAACAAMAAAAAAAEAAAACAAQAAAAAAAEAAAADAAQAAAAAAAEAAAADAAMAAAAAAAEAAAADAAUAAAAAAAEAAAACAAUAAAAAAAEAAAABAAUAAAAAAAEAAAAAAAUAAAAAAAEAAAD//wUAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAACAAEAAAAJAAMAAAACAAEAAAAJAAQAAAACAAEAAAAJAAUAAAACAAEAAAAIAAUAAAACAAEAAAAIAAQAAAACAAEAAAAHAAQAAAACAAEAAAAHAAUAAAACAAEAAAAMAAMAAAACAAEAAAANAAMAAAACAAEAAAAOAAMAAAACAAEAAAAPAAMAAAACAAEAAAAQAAMAAAACAAEAAAAQAAQAAAACAAEAAAAQAAUAAAACAAEAAAAPAAUAAAACAAEAAAAOAAUAAAACAAEAAAANAAUAAAACAAEAAAAMAAUAAAACAAEAAAAMAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAANAAQAAAACAAEAAAAUAAMAAAAAAAEAAAAUAAQAAAAAAAEAAAAUAAUAAAAAAAEAAAAVAAUAAAAAAAEAAAAWAAUAAAAAAAEAAAAWAAQAAAAAAAEAAAAWAAMAAAAAAAEAAAAVAAMAAAAAAAEAAAAVAAQAAAAAAAEAAAAaAAMAAAAAAAEAAAAaAAQAAAAAAAEAAAAaAAUAAAAAAAEAAAAbAAUAAAAAAAEAAAAbAAQAAAAAAAEAAAAbAAMAAAAAAAEAAAAbAAIAAAAAAAEAAAAVAP//AAADAAEAAAAVAAAAAAACAAEAAAAWAAAAAAACAAEAAAAXAAAAAAACAAEAAAAEAAIAAAAJAAAAAAAFAAIAAAAKAAAAAAAGAAIAAAALAAAAAAARAAIAAAAJAAAAAAASAAIAAAAKAAAAAAATAAIAAAALAAAAAAAXAAIAAAAJAAAAAAAYAAIAAAAKAAAAAAAZAAIAAAALAAAAAAAKAAIAAAAJAAEAAAALAAIAAAALAAEAAAAIAPr/AAAGAAEAAAAJAPr/AAAGAAEAAAAKAPr/AAAGAAEAAAAKAPv/AAAGAAEAAAAJAPv/AAAGAAEAAAAIAPv/AAAGAAEAAAAIAPz/AAAGAAEAAAAJAPz/AAAGAAEAAAAKAPz/AAAGAAEAAAALAPv/AAAGAAEAAAALAPz/AAAGAAEAAAAMAPv/AAAGAAEAAAAMAPz/AAAGAAEAAAANAPz/AAAGAAEAAAANAP3/AAAGAAEAAAAOAP3/AAAGAAEAAAAOAP7/AAAGAAEAAAANAP7/AAAGAAEAAAD//wIAAAAAAAUAAAD//wEAAAAAAAQAAAD//wAAAAAAAAMAAAALAPn/AAAAAAgAAAASAP3/AAAEAAEAAAATAP3/AAAEAAEAAAAUAP3/AAAEAAEAAAAUAP7/AAAEAAEAAAATAP7/AAAFAAEAAAASAP7/AAAEAAEAAAAUAP//AAAEAAEAAAATAP//AAAEAAEAAAAPAPz/AAAJAAIAAAAQAPz/AAAKAAIAAAARAPz/AAALAAIAAAACAAEAAAABAAEAAAABAAEAAAAAAAEAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAABAAEAAAD+/wQAAAAAAAEAAAD+/wUAAAAAAAEAAAD9/wUAAAAAAAEAAAA=")
@@ -395,3 +414,36 @@ autoplay = "move"
 
 [node name="Slime" parent="." instance=ExtResource("6_p57ef")]
 position = Vector2(329, 32)
+
+[node name="Text" type="Node" parent="."]
+
+[node name="Space to jump" type="Label" parent="Text"]
+offset_left = -110.0
+offset_top = 4.0
+offset_right = 62.0
+offset_bottom = 27.0
+theme_override_colors/font_color = Color(0.011764706, 0.14901961, 0.34901962, 1)
+theme_override_fonts/font = ExtResource("8_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "Space to jump"
+
+[node name="Enemy" type="Label" parent="Text"]
+offset_left = 57.0
+offset_top = 3.0
+offset_right = 229.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.011764706, 0.14901961, 0.34901962, 1)
+theme_override_fonts/font = ExtResource("8_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "Enemy ahead!"
+
+[node name="The end" type="Label" parent="Text"]
+offset_left = 231.0
+offset_top = -126.0
+offset_right = 403.0
+offset_bottom = -103.0
+theme_override_colors/font_color = Color(0.011764706, 0.14901961, 0.34901962, 1)
+theme_override_fonts/font = ExtResource("8_0tnpc")
+theme_override_font_sizes/font_size = 8
+text = "Finally, the end!
+"
